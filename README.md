@@ -86,8 +86,8 @@ grafana模板文件 见[水费_电费_燃气-1730082076616.json](assets%2F%CB%AE
 2. 克隆仓库
 
 ```bash
-git clone https://github.com/feihongg/sgcc_shgas_veolia.git
-cd sgcc_shgas_veolia
+git clone https://github.com/feihongg/sgcc_sh_ebilling.git
+cd sgcc_sh_ebilling
 ```
 
 3. 创建环境变量文件
