@@ -1,15 +1,9 @@
 **重要说明：**
 仓库从https://github.com/ARC-MX/sgcc_electricity_new.git 克隆进行二开，原先只有国家电网的数据，没有上海燃气，浦东威立雅水费的数据，二开后增加了这些数据。
 
+本复刻版修复了上海燃气公司代码、多户号对齐和 Home Assistant 实体同步问题。仅运行上海燃气时，请参阅[上海燃气专用运行说明](docs/SHANGHAI_GAS.md)。
+
 **注意** 有很多新手都在提交验证码不能识别的相关issue，特在此统一说明：国网每天有登录限制，每天只能登录有限的几次，超过限制验证码识别成功也不会登录成功。
-### 支付宝&微信 打赏码
-
-<p align="center">
-<img src="assets/Alipay.png"  width=200 style="margin-right: 70px";/>
-<img src="assets/WeiChatpay.png"  width=200/>
-</p>
-
-
 ### Home Assistant展示效果， 不怎么会玩。
 <p align="center">
 <img src="assets/homeassistant.png"  width=1024 style="margin-right: 70px";/>
@@ -92,8 +86,8 @@ grafana模板文件 见[水费_电费_燃气-1730082076616.json](assets%2F%CB%AE
 2. 克隆仓库
 
 ```bash
-git clone https://github.com/xudingjun3131/sgcc_shgas_veolia.git
-cd sgcc_electricity_new
+git clone https://github.com/feihongg/sgcc_shgas_veolia.git
+cd sgcc_shgas_veolia
 ```
 
 3. 创建环境变量文件
@@ -405,3 +399,4 @@ sensor:
 > 原作者：[https://github.com/ARC-MX/sgcc_electricity_new](https://github.com/ARC-MX/sgcc_electricity_new)
 >
 > 更早原作者：[https://github.com/louisslee/sgcc_electricity](https://github.com/louisslee/sgcc_electricity)，原始[README_origin.md](归档/README_origin.md)。
+

@@ -34,6 +34,43 @@ import ddddocr
 DEBUG = False
 
 
+def _build_shrq_bill_query(user, timestamp=None):
+    """Build the bill request for one Shanghai gas account.
+
+    The account list returned by the service contains the company code.  Some
+    older responses omit it, so retain ``PD`` as a compatibility fallback.
+    Keeping this small function separate makes the request contract testable
+    without importing the browser/OCR dependencies used by ``DataFetcher``.
+    """
+    if not isinstance(user, dict) or not user.get("accountId"):
+        raise ValueError("上海燃气账户缺少 accountId")
+    return {
+        "customerId": user["accountId"],
+        "companyCode": user.get("companyCode") or "PD",
+        "origin": "PC",
+        "timestamp": int(time.time() * 1000) if timestamp is None else timestamp,
+    }
+
+
+def _write_shrq_bill_slot(
+    yearly_usage_list,
+    month_usage_list,
+    month_charge_list,
+    month_list,
+    account_index,
+    bills,
+):
+    """Write the first bill into the account's preallocated result slot."""
+    if not bills:
+        return False
+    bill = bills[0]
+    yearly_usage_list[account_index] = bill.get("yearConsumption", "")
+    month_usage_list[account_index] = bill.get("consumption", "")
+    month_charge_list[account_index] = bill.get("money", "")
+    month_list[account_index] = bill.get("billYM", "")
+    return True
+
+
 def __ease_out_expo(sep):
     if sep == 1:
         return 1
@@ -761,28 +798,28 @@ class DataFetcher:
                                     rsp = requests.post(url, data=json.dumps(query_data), headers=self.header)
                                     # 获取用户id
                                     self.shrq_userid = json.loads(rsp.text)['accountList']
-                                    yearly_usage_list = []
-                                    month_usage_list = []
-                                    month_charge_list = []
-                                    month_list = []
-                                    for user in self.shrq_userid:
+                                    account_count = len(self.shrq_userid)
+                                    # Keep each result in the same slot as its
+                                    # account.  A failed account must not shift
+                                    # the values of the following account.
+                                    yearly_usage_list = [None] * account_count
+                                    month_usage_list = [None] * account_count
+                                    month_charge_list = [None] * account_count
+                                    month_list = [None] * account_count
+                                    for account_index, user in enumerate(self.shrq_userid):
                                         customerId = user['accountId']
                                         logging.info(f"上海燃气用户ID： {customerId}")
                                         time.sleep(15)
                                         shrq_bill_url = 'https://web-api.shgas.com.cn/v1/accountingService/queryBills'
 
-                                        query_data = {"customerId": customerId, "companyCode": "PD", "origin": "PC",
-                                                      "timestamp": int(time.time()) * 1000}
+                                        query_data = _build_shrq_bill_query(user)
                                         try:
                                             rsp = requests.post(shrq_bill_url, data=json.dumps(query_data), headers=self.header)
                                             rsp_data = json.loads(rsp.text)
                                             if rsp_data["resultCode"] == "0000":
                                                 self.connect_user_db_shrq_bill(customerId)
-                                                yearly_usage_list_tmp = []
-                                                month_usage_list_tmp = []
-                                                month_charge_list_tmp = []
-                                                month_list_tmp = []
-                                                for bill in rsp_data['bills']:
+                                                bills = rsp_data.get('bills') or []
+                                                for bill in bills:
                                                     dic = {
                                                         'date': bill.get('billYM', ''),
                                                         'money': float(bill.get('money', '')),
@@ -808,10 +845,6 @@ class DataFetcher:
                                                         'secondMoney': bill.get('secondMoney', ''),
                                                         'thirdMoney': bill.get('thirdMoney', '')
                                                     }
-                                                    yearly_usage_list_tmp.append(bill.get('yearConsumption', ''))
-                                                    month_usage_list_tmp.append(bill.get('consumption', ''))
-                                                    month_charge_list_tmp.append(bill.get('money', ''))
-                                                    month_list_tmp.append(bill.get('billYM', ''))
                                                     # 插入到数据库
                                                     try:
                                                         self.insert_data_shrq_bill(dic)
@@ -822,10 +855,14 @@ class DataFetcher:
                                                             f"燃气数据插入失败: {str(e)}")
 
                                                 self.connect.close()
-                                                yearly_usage_list.append(yearly_usage_list_tmp[0])
-                                                month_usage_list.append(month_usage_list_tmp[0])
-                                                month_charge_list.append(month_charge_list_tmp[0])
-                                                month_list.append(month_list_tmp[0])
+                                                _write_shrq_bill_slot(
+                                                    yearly_usage_list,
+                                                    month_usage_list,
+                                                    month_charge_list,
+                                                    month_list,
+                                                    account_index,
+                                                    bills,
+                                                )
                                                 logging.info(
                                                     f"获取用户 {customerId} 账单数据成功.")
                                             else:
