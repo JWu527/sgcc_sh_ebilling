@@ -1,7 +1,7 @@
 **重要说明：**
-仓库从https://github.com/ARC-MX/sgcc_electricity_new.git 克隆进行二开，原先只有国家电网的数据，没有上海燃气，浦东威立雅水费的数据，二开后增加了这些数据。
+原作者仓库是 https://github.com/xudingjun3131/sgcc_shgas_veolia，是从 https://github.com/ARC-MX/sgcc_electricity_new.git 克隆进行的二次开发，原先只有国家电网的数据，没有上海燃气，浦东威立雅水费的数据，二开后增加了这些数据。
 
-本复刻版修复了上海燃气公司代码、多户号对齐和 Home Assistant 实体同步问题。仅运行上海燃气时，请参阅[上海燃气专用运行说明](docs/SHANGHAI_GAS.md)。
+由于两年没有更新，于是我从作者仓库克隆并使用 Codex 进行了三开，复刻版修复了上海燃气 `PD` 公司代码写死、多户号数据错位，以及 HA 中费用和用量对应错误的问题；也修正了 HA 请求格式和错误处理。当前版本已移除支付宝、微信打赏码和 README 中的展示，并新增[上海燃气专用运行说明](docs/SHANGHAI_GAS.md)。9 项模拟测试通过。
 
 **注意** 有很多新手都在提交验证码不能识别的相关issue，特在此统一说明：国网每天有登录限制，每天只能登录有限的几次，超过限制验证码识别成功也不会登录成功。
 ### Home Assistant展示效果， 不怎么会玩。
