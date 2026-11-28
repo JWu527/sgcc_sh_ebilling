@@ -5,7 +5,7 @@
 
 ### 上海供水接入
 
-支持通过独立的 Home Assistant 自定义集成接入上海供水账单。安装方式与上游来源见[上海供水接入说明](tools/shanghai_water/README.md)。
+上海供水集成以 Git 子模块引用[原作者项目](https://github.com/sunflyonbed/ha-sh-water)，需要初始化子模块并安装到 Home Assistant。操作步骤见[上海供水接入说明](tools/shanghai_water/README.md)。
 
 **注意** 有很多新手都在提交验证码不能识别的相关issue，特在此统一说明：国网每天有登录限制，每天只能登录有限的几次，超过限制验证码识别成功也不会登录成功。
 ### Home Assistant展示效果， 不怎么会玩。

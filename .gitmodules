@@ -1,0 +1,3 @@
+[submodule "integrations/ha-sh-water"]
+	path = integrations/ha-sh-water
+	url = https://github.com/sunflyonbed/ha-sh-water.git
