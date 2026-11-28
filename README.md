@@ -113,7 +113,7 @@ PASSWORD="xxxx"
 
 ## 上海燃气数据
 SHRQ_PHONE_NUMBER=177xxxxxxxx
-# 上海燃气的密码需要md5加密以下，可以在https://www.jyshare.com/crypto/md5/上面操作，复制密文即可，terminal可以使用 echo -n "password" | md5sum | awk '{print $1}'
+# 上海燃气的密码需要md5加密以下，复制密文即可。请在自己的电脑上算，不要用在线网站（等于把明文密码交给别人）：Linux 用 echo -n "password" | md5sum | awk '{print $1}'，macOS 用 echo -n "password" | md5
 SHRQ_PASSWORD=7basca5fb8aascas6easc9b2ed996d67   
 
 ## 浦东威立雅账号ID，使用列表形式填写。一个就['xxxxxxxxx']
@@ -150,7 +150,7 @@ DATA_RETENTION_DAYS=7
 
 ## 余额提醒
 # 是否缴费提醒
-RECHARGE_NOTIFY=Flase
+RECHARGE_NOTIFY=False
 # 余额
 BALANCE=5.0
 # pushplus token 如果有多个就用","分隔，","之间不要有空格，单个就不要有","
@@ -172,7 +172,7 @@ docker compose up -d
 ```bash
 docker compose down # 删除容器 
 docker compose pull # 更新镜像
-git pull --tags origin master:master	#更新代码，代码不在容器中，所以要手动更新
+git pull origin main	#更新代码，代码不在容器中，所以要手动更新
 docker compose up # 重新运行
 ```
 

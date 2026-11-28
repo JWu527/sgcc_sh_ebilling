@@ -444,7 +444,7 @@ class DataFetcher:
         except Exception as e:
             traceback.print_exc()
             logging.error(
-                f"Webdriver quit abnormly, reason: {e}. {self.RETRY_TIMES_LIMIT} retry times left.")
+                f"Fetch failed, no data will be returned for this source. reason: {e}.")
 
     def fetch_pdwly(self):
         """the entry, only retry logic here """
@@ -453,17 +453,15 @@ class DataFetcher:
         except Exception as e:
             traceback.print_exc()
             logging.error(
-                f"Webdriver quit abnormly, reason: {e}. {self.RETRY_TIMES_LIMIT} retry times left.")
+                f"Fetch failed, no data will be returned for this source. reason: {e}.")
 
     def _fetch_pdwly(self):
         """main logic here"""
 
-        try:
-            # 获取上海燃气数据
-            user_id_list, month_usage_total_list, month_usage_water_list, month_usage_dirty_list, month_charge_total_list, month_charge_water_list, month_charge_dirty_list, month_list = self._get_pdwly_data()
-            return user_id_list, month_usage_total_list, month_usage_water_list, month_usage_dirty_list, month_charge_total_list, month_charge_water_list, month_charge_dirty_list, month_list
-        finally:
-            logging.info("Fetching pdwly data successfully.")
+        # 获取浦东威立雅水费数据
+        user_id_list, month_usage_total_list, month_usage_water_list, month_usage_dirty_list, month_charge_total_list, month_charge_water_list, month_charge_dirty_list, month_list = self._get_pdwly_data()
+        logging.info("Fetching pdwly data successfully.")
+        return user_id_list, month_usage_total_list, month_usage_water_list, month_usage_dirty_list, month_charge_total_list, month_charge_water_list, month_charge_dirty_list, month_list
     def fetch_shrq(self):
         """the entry, only retry logic here """
         try:
@@ -471,17 +469,15 @@ class DataFetcher:
         except Exception as e:
             traceback.print_exc()
             logging.error(
-                f"Webdriver quit abnormly, reason: {e}. {self.RETRY_TIMES_LIMIT} retry times left.")
+                f"Fetch failed, no data will be returned for this source. reason: {e}.")
 
     def _fetch_shrq(self):
         """main logic here"""
 
-        try:
-            # 获取上海燃气数据
-            user_id_list, yearly_usage_list, month_usage_list, month_charge_list, month_list = self._get_shrq_data()
-            return user_id_list, yearly_usage_list, month_usage_list, month_charge_list, month_list
-        finally:
-            logging.info("Fetching shrq data successfully.")
+        # 获取上海燃气数据
+        user_id_list, yearly_usage_list, month_usage_list, month_charge_list, month_list = self._get_shrq_data()
+        logging.info("Fetching shrq data successfully.")
+        return user_id_list, yearly_usage_list, month_usage_list, month_charge_list, month_list
     def _fetch(self):
         """main logic here"""
 
